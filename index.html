@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariem Guerdelli — Full Stack Web Developer</title>
+<meta name="description" content="Mariem Guerdelli, Full Stack Web Developer based in Monastir, Tunisia. Next.js, React, TypeScript, Node.js, AWS serverless, PHP, Symfony, WordPress and mobile apps.">
+<meta property="og:title" content="Mariem Guerdelli — Full Stack Web Developer">
+<meta property="og:description" content="Booking platforms, business web apps, e-commerce and mobile apps. Next.js, TypeScript, AWS, Symfony, WordPress, Flutter.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F7F8FB;
+    --surface: #FFFFFF;
+    --ink: #17213A;
+    --muted: #55617A;
+    --line: #DCE1EB;
+    --sea: #1F5FA8;
+    --sea-soft: #E4EDF8;
+    --sun: #F2B33D;
+    /* event colours, taken from the service palette built for Rendez-vous Pro */
+    --ev-indigo: #5C6BC0;
+    --ev-teal: #00897B;
+    --ev-orange: #F57C00;
+    --ev-purple: #AB47BC;
+    --ev-green: #7CB342;
+    --ev-blue: #1E88E5;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --text: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --paper: #0F1626;
+      --surface: #16203A;
+      --ink: #E8ECF5;
+      --muted: #A3AEC6;
+      --line: #2A3654;
+      --sea: #7FB0EE;
+      --sea-soft: #1C2C4D;
+      --sun: #F5C35E;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--sea); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; }
+
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  /* ---------- top bar ---------- */
+  .top { border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+  .mark { font: 700 1.05rem/1 var(--display); color: var(--ink); text-decoration: none; }
+  .top nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .98rem; }
+  .top nav a:hover { color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .hero h1 {
+    font: 800 clamp(2.6rem, 6.2vw, 4.6rem)/0.98 var(--display);
+    letter-spacing: -0.025em;
+    margin: 0 0 1.2rem;
+  }
+  .hero .lede { font-size: clamp(1.1rem, 1.8vw, 1.3rem); color: var(--muted); max-width: 34ch; margin: 0 0 1.8rem; }
+  .hero .lede strong { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 1.3rem; border-radius: 999px;
+    font: 600 1rem/1 var(--text); text-decoration: none;
+    border: 2px solid var(--ink);
+  }
+  .btn-main { background: var(--ink); color: var(--paper); }
+  .btn-main:hover { background: var(--sea); border-color: var(--sea); }
+  .btn-line { color: var(--ink); }
+  .btn-line:hover { background: var(--sea-soft); }
+  .place { margin: 1.4rem 0 0; color: var(--muted); font-size: .98rem; }
+
+  /* the planner: the one bold element */
+  .planner {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1rem 1rem 1.1rem;
+    box-shadow: 0 24px 48px -28px rgba(23, 33, 58, .35);
+  }
+  .planner-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .2rem .3rem .8rem; }
+  .planner-head p { margin: 0; font: 700 1rem/1.2 var(--display); }
+  .synced { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--muted); }
+  .synced::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ev-green); }
+  .grid {
+    display: grid;
+    grid-template-columns: 2.6rem repeat(5, 1fr);
+    grid-template-rows: auto repeat(10, 2.1rem);
+    gap: 0 .35rem;
+    position: relative;
+  }
+  .day { font-weight: 600; font-size: .85rem; color: var(--muted); text-align: center; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
+  .hour { font-size: .75rem; color: var(--muted); text-align: right; padding-right: .3rem; transform: translateY(-.55em); }
+  .slot { border-bottom: 1px dashed var(--line); }
+  .ev {
+    position: relative; z-index: 1;
+    margin: 2px 0; padding: .3rem .45rem;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c) 14%, var(--surface));
+    border-left: 4px solid var(--c);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: .8rem; line-height: 1.2;
+    overflow: hidden;
+    display: flex; flex-direction: column; gap: .1rem;
+  }
+  .ev b, .ev span { overflow-wrap: anywhere; hyphens: auto; }
+  .ev b { font-weight: 600; font-size: .84rem; }
+  .ev span { color: var(--muted); }
+  .ev:hover { background: color-mix(in srgb, var(--c) 24%, var(--surface)); }
+  .ev.busy {
+    --c: #9AA3B5;
+    background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--c) 22%, transparent) 6px 8px);
+    border-left-color: var(--c);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ev { animation: drop .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 90ms + 200ms); }
+    @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 clamp(1.8rem, 3.4vw, 2.5rem)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 .6rem; }
+  .intro { color: var(--muted); max-width: 62ch; margin: 0 0 2.4rem; }
+
+  /* work: rows with a colour bar, like events */
+  .work { display: grid; gap: 1.1rem; }
+  .project {
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--c);
+    border-radius: 6px 14px 14px 6px;
+    padding: 1.6rem 1.8rem;
+    scroll-margin-top: 1.5rem;
+  }
+  .project h3 { font: 700 1.45rem/1.15 var(--display); margin: 0 0 .5rem; }
+  .project .what { margin: 0 0 1rem; color: var(--muted); }
+  .stack { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+  .stack li { font-size: .85rem; font-weight: 600; padding: .22rem .6rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 13%, var(--surface)); color: var(--ink); }
+  .project ul.points { margin: 0; padding-left: 1.1rem; }
+  .project ul.points li { margin-bottom: .45rem; }
+  .project ul.points li:last-child { margin-bottom: 0; }
+
+  .also { margin-top: 2.6rem; }
+  .also h3 { font: 700 1.25rem/1.2 var(--display); margin: 0 0 1rem; }
+  .also-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .2rem 2rem; margin: 0; padding: 0; list-style: none; }
+  .also-list li { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+  .also-list b { display: block; font-weight: 600; }
+  .also-list span { color: var(--muted); font-size: .96rem; }
+
+  /* experience: a real sequence, so a timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: .5rem; bottom: .5rem; width: 2px; background: var(--line); }
+  .role { position: relative; padding: 0 0 2.2rem 2.4rem; }
+  .role:last-child { padding-bottom: 0; }
+  .role::before { content: ""; position: absolute; left: 0; top: .45rem; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--sea); }
+  .role.now::before { background: var(--sea); }
+  .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; align-items: baseline; }
+  .role h3 { font: 700 1.25rem/1.25 var(--display); margin: 0; }
+  .role .when { color: var(--muted); font-size: .96rem; white-space: nowrap; }
+  .role .org { margin: .1rem 0 .6rem; font-weight: 600; color: var(--sea); }
+  .role ul { margin: 0; padding-left: 1.1rem; max-width: 75ch; }
+  .role li { margin-bottom: .35rem; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem 3rem; }
+  .skills h3 { font: 700 1.1rem/1.2 var(--display); margin: 0 0 .5rem; }
+  .skills p { margin: 0; color: var(--muted); }
+
+  /* education */
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem 4rem; }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .plain li:first-child { padding-top: 0; }
+  .plain b { display: block; font-weight: 600; }
+  .plain span { color: var(--muted); font-size: .96rem; }
+  .langs { margin-top: 2rem; }
+
+  /* contact */
+  .contact { background: var(--ink); color: var(--paper); border-top: 0; }
+  .contact h2 { color: var(--paper); }
+  .contact p { color: color-mix(in srgb, var(--paper) 78%, var(--ink)); max-width: 52ch; margin: 0 0 1.8rem; }
+  .contact .btn-main { background: var(--sun); border-color: var(--sun); color: #17213A; }
+  .contact .btn-main:hover { background: var(--paper); border-color: var(--paper); }
+  .contact .btn-line { border-color: var(--paper); color: var(--paper); }
+  .contact .btn-line:hover { background: color-mix(in srgb, var(--paper) 12%, transparent); }
+  .contact-list { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 2rem; }
+  .contact-list a { color: var(--paper); }
+  @media (prefers-color-scheme: dark) {
+    .contact { background: #0A1020; }
+  }
+  footer { padding: 1.5rem 0; color: var(--muted); font-size: .92rem; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .hero .wrap, .project, .two { grid-template-columns: 1fr; }
+    .project { padding: 1.3rem 1.3rem; gap: 1rem; }
+  }
+  @media (max-width: 560px) {
+    .top nav { display: none; }
+    .grid { grid-template-columns: 2.2rem repeat(5, 1fr); gap: 0 .2rem; }
+    .planner { padding: .8rem .6rem 1rem; }
+    .planner-head { flex-wrap: wrap; }
+    .ev { font-size: .68rem; padding: .22rem .25rem; border-left-width: 3px; }
+    .ev b { font-size: .68rem; line-height: 1.15; }
+    .ev span { display: none; }
+  }
+  @media print {
+    .top nav, .actions, .planner { display: none; }
+    section { border: 0; padding: 1.5rem 0; }
+    .contact { background: none; color: #000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Mariem Guerdelli</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Mariem Guerdelli</h1>
+        <p class="lede"><strong>Full stack web developer</strong> with 5+ years of experience building booking platforms, business web apps, e-commerce sites and mobile apps.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="mailto:mariem.guerdelli@gmail.com">Email me</a>
+          <a class="btn btn-line" href="Mariem_Guerdelli_CV.pdf" download>Download my CV</a>
+        </div>
+        <p class="place">Based in Monastir, Tunisia. Working with teams in Tunisia, Switzerland and France.</p>
+      </div>
+
+      <figure class="planner" aria-labelledby="planner-title">
+        <div class="planner-head">
+          <p id="planner-title">A week of projects</p>
+          <span class="synced">Synced with Google Calendar</span>
+        </div>
+        <div class="grid">
+          <span></span>
+          <span class="day">Mon</span><span class="day">Tue</span><span class="day">Wed</span><span class="day">Thu</span><span class="day">Fri</span>
+
+          <!-- hour labels and slots -->
+          <span class="hour" style="grid-row:2">9:00</span>
+          <span class="hour" style="grid-row:4">11:00</span>
+          <span class="hour" style="grid-row:6">13:00</span>
+          <span class="hour" style="grid-row:8">15:00</span>
+          <span class="hour" style="grid-row:10">17:00</span>
+
+          <a class="ev" href="#rdv" style="--c:var(--ev-teal);--i:0;grid-column:2;grid-row:2 / span 4"><b>Rendez-vous Pro</b><span>Calendar sync</span></a>
+          <a class="ev" href="#rdv" style="--c:var(--ev-teal);--i:3;grid-column:3;grid-row:3 / span 3"><b>Rendez-vous Pro</b><span>Recurring bookings</span></a>
+          <a class="ev" href="#ophair" style="--c:var(--ev-purple);--i:1;grid-column:4;grid-row:2 / span 3"><b>Ophair</b><span>Workshop app</span></a>
+          <span class="ev busy" style="--i:5;grid-column:4;grid-row:6 / span 2"><b>Busy</b><span>From Google</span></span>
+          <a class="ev" href="#lexlaw" style="--c:var(--ev-indigo);--i:2;grid-column:5;grid-row:2 / span 3"><b>Lex Law</b><span>Legal portal</span></a>
+          <a class="ev" href="#nayko" style="--c:var(--ev-orange);--i:4;grid-column:6;grid-row:3 / span 3"><b>JCI Nayko</b><span>Digital cards</span></a>
+          <a class="ev" href="#bbr" style="--c:var(--ev-blue);--i:6;grid-column:2;grid-row:7 / span 3"><b>Black Business Ref.</b><span>Mobile app</span></a>
+          <a class="ev" href="#shopboom" style="--c:var(--ev-green);--i:7;grid-column:3;grid-row:8 / span 3"><b>Shopboom</b><span>Craft CMS 5</span></a>
+          <a class="ev" href="#also" style="--c:var(--ev-orange);--i:8;grid-column:5;grid-row:7 / span 3"><b>WordPress</b><span>Plugins, themes</span></a>
+          <a class="ev" href="#also" style="--c:var(--ev-purple);--i:9;grid-column:6;grid-row:7 / span 4"><b>D30-BodyShock</b><span>Flutter app</span></a>
+        </div>
+        <figcaption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A weekly calendar where each event is one of my projects. Select an event to read about the project.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ===================== WORK ===================== -->
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="intro">Projects I designed, built or led, most of them at Smartegy. Each one lists the stack and what I was responsible for.</p>
+
+      <div class="work">
+        <article class="project" id="rdv" style="--c:var(--ev-teal)">
+          <div>
+            <h3>Rendez-vous Pro</h3>
+            <p class="what">A Swiss appointment booking SaaS for beauty and wellness professionals: a client app, a pro dashboard and a serverless backend.</p>
+            <ul class="stack" aria-label="Stack">
+              <li>Next.js</li><li>React</li><li>TypeScript</li><li>Material UI</li><li>Node.js</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Drizzle ORM</li><li>Stripe</li><li>Google Calendar API</li>
+            </ul>
+          </div>
+          <ul class="points">
+            <li>Built one-way and two-way Google Calendar sync: OAuth 2.0 with PKCE, encrypted tokens, background reconciliation with retries, push notifications, and "Busy" events that block booking slots.</li>
+            <li>Set up the cloud side: Google Cloud OAuth and app verification, AWS Secrets Manager, KMS, EventBridge, IAM, CDK and GitHub Actions.</li>
+            <li>Built recurring appointments: series creation with conflict checks, series cancellation with Stripe refunds per occurrence, and full-series rescheduling.</li>
+            <li>Shipped out-of-hours bookings, service colours in the calendar, phone-only services, transactional emails and French and English notifications.</li>
+          </ul>
+        </article>
+
+        <article class="project" id="ophair" style="--c:var(--ev-purple)">
+          <div>
+            <h3>Ophair</h3>
+            <p class="what">An internal platform for a wig workshop, tracking each wig from hair reception through production to the final listing.</p>
+            <ul class="stack" aria-label="Stack"><li>Next.js</li><li>Supabase</li><li>PostgreSQL</li></ul>
+          </div>
+          <ul class="points">
+            <li>Built the full-stack app that follows the manufacturing pipeline end to end.</li>
+            <li>Added appointment scheduling and client services management.</li>
+            <li>Implemented authentication and role-based workflows with Supabase.</li>
+          </ul>
+        </article>
+
+        <article class="project" id="lexlaw" style="--c:var(--ev-indigo)">
+          <div>
+            <h3>Lex Law</h3>
+            <p class="what">A bilingual legal case portal where a law firm, its staff and its clients manage matters, documents and invoices.</p>
+            <ul class="stack" aria-label="Stack"><li>Next.js</li><li>Microsoft Azure</li><li>Clio Manage</li><li>SharePoint</li></ul>
+          </div>
+          <ul class="points">
+            <li>Built separate client, staff and admin spaces.</li>
+            <li>Integrated Microsoft Azure, Clio Manage and SharePoint to store and sync documents and automate workflows.</li>
+          </ul>
+        </article>
+
+        <article class="project" id="nayko" style="--c:var(--ev-orange)">
+          <div>
+            <h3>JCI Nayko</h3>
+            <p class="what">Digital business cards for members of an organisation, shared by NFC or QR code.</p>
+            <ul class="stack" aria-label="Stack"><li>Next.js 16</li><li>TypeScript</li><li>Supabase</li><li>Tailwind CSS</li></ul>
+          </div>
+          <ul class="points">
+            <li>Built a live profile editor with a phone preview, and one-click vCard 3.0 export.</li>
+            <li>Implemented sign-up, login and password reset with Supabase SSR, protected routes and Row Level Security.</li>
+            <li>Built public profile pages and QR redirect routes with Server Components and API Routes.</li>
+          </ul>
+        </article>
+
+        <article class="project" id="bbr" style="--c:var(--ev-blue)">
+          <div>
+            <h3>Black Business Reference</h3>
+            <p class="what">A business directory with an Android and iOS app and a web admin dashboard.</p>
+            <ul class="stack" aria-label="Stack"><li>React Native CLI</li><li>Supabase</li><li>Next.js</li></ul>
+          </div>
+          <ul class="points">
+            <li>Developed and published the mobile app: business profiles, events, services, reviews and accounts.</li>
+            <li>Built the admin dashboard to approve listings, send targeted and broadcast notifications, and manage companies, events, reviews and admins.</li>
+          </ul>
+        </article>
+
+        <article class="project" id="shopboom" style="--c:var(--ev-green)">
+          <div>
+            <h3>Shopboom</h3>
+            <p class="what">An e-commerce website migrated from Craft CMS 2 to Craft CMS 5.</p>
+            <ul class="stack" aria-label="Stack"><li>Craft CMS</li><li>PHP</li><li>AWS S3</li><li>Mailchimp</li></ul>
+          </div>
+          <ul class="points">
+            <li>Adapted plugins and rebuilt authentication, Mailchimp subscription, the cart and Craft CMS API integrations.</li>
+            <li>Moved product images to AWS S3 and improved SEO.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="also" id="also">
+        <h3>Also built</h3>
+        <ul class="also-list">
+          <li><b>MARFIL</b><span>Credit and loan management in Symfony, with Twilio OTP login, AWS S3 and scheduled data sync.</span></li>
+          <li><b>D30-BodyShock</b><span>Flutter fitness app for Android and iOS, plus a WordPress plugin linking sign-up and payments to the app.</span></li>
+          <li><b>Women Growth</b><span>WordPress platform with custom roles, dashboards, project management and payments.</span></li>
+          <li><b>SMART THEME</b><span>WordPress theme for ThemeForest with Redux options, Elementor widgets and portfolio features.</span></li>
+          <li><b>CARD Center</b><span>Symfony 6 app to manage registrations, families, programmes, sessions and activities.</span></li>
+          <li><b>KnowMediq</b><span>Site for health professionals with a custom plugin for sign-up, login and Zoom appointments.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="intro">From WordPress themes to serverless SaaS, in agencies working for clients in Tunisia, Switzerland, France and beyond.</p>
+      <ol class="timeline">
+        <li class="role now">
+          <div class="role-head"><h3>Full Stack Web Developer</h3><span class="when">January 2023 – present</span></div>
+          <p class="org">Smartegy, Tunisia</p>
+          <ul>
+            <li>Develop Rendez-vous Pro features end to end: Google Calendar sync, recurring appointments, payments with Stripe, emails and notifications.</li>
+            <li>Built Ophair, Lex Law, the Black Business Reference app and dashboard, and JCI Nayko.</li>
+            <li>Migrated Shopboom to Craft CMS 5 and built Symfony, Flutter and WordPress projects for clients.</li>
+            <li>Write SQL migrations and automated tests, and work with pull requests, CI checks and AI-assisted development.</li>
+          </ul>
+        </li>
+        <li class="role">
+          <div class="role-head"><h3>Web Developer</h3><span class="when">October 2020 – December 2022</span></div>
+          <p class="org">Efrekia Dev, Monastir</p>
+          <ul>
+            <li>Turned Figma and PSD designs into responsive HTML, CSS and JavaScript.</li>
+            <li>Developed WordPress sites and themes with ACF, Redux, CodeStar and WooCommerce.</li>
+          </ul>
+        </li>
+        <li class="role">
+          <div class="role-head"><h3>End of study internship</h3><span class="when">February 2022 – August 2022</span></div>
+          <p class="org">Efrekia Dev, Monastir</p>
+          <ul>
+            <li>Developed a WordPress theme for Envato ThemeForest and a Flutter e-commerce app connected to WooCommerce.</li>
+          </ul>
+        </li>
+        <li class="role">
+          <div class="role-head"><h3>Web developer internship</h3><span class="when">August 2021 – October 2021</span></div>
+          <p class="org">Digitalyz, France</p>
+          <ul>
+            <li>Analysed and built an e-commerce solution for a live streaming platform with React, Node.js and Symfony.</li>
+          </ul>
+        </li>
+        <li class="role">
+          <div class="role-head"><h3>Web developer internship</h3><span class="when">June 2021 – August 2021</span></div>
+          <p class="org">Efrekia Dev, Monastir</p>
+          <ul>
+            <li>Designed and developed a medical ERP for doctors and clinics with PHP and CodeIgniter.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="intro">The tools I use day to day.</p>
+      <div class="skills">
+        <div><h3>Frontend</h3><p>TypeScript, JavaScript, React, Next.js (App Router), Angular, Material UI, Tailwind CSS, Bootstrap, FullCalendar, HTML5, CSS3, i18n</p></div>
+        <div><h3>Backend</h3><p>Node.js on AWS Lambda, PHP, Symfony, REST APIs, OAuth 2.0, webhooks, background jobs, cron jobs</p></div>
+        <div><h3>Data</h3><p>PostgreSQL, Drizzle ORM, SQL migrations, Supabase (Auth, Storage, RLS), MySQL, Firebase</p></div>
+        <div><h3>Cloud and integrations</h3><p>AWS (Lambda, API Gateway, Cognito, RDS, S3, SES, Secrets Manager, KMS, EventBridge, CDK), GitHub Actions, Google Calendar API, Stripe, Azure, SharePoint, Clio Manage, Twilio</p></div>
+        <div><h3>Mobile</h3><p>React Native CLI, Flutter, Dart</p></div>
+        <div><h3>CMS and e-commerce</h3><p>WordPress, WooCommerce, Elementor, ACF, Redux Framework, Craft CMS, Shopify</p></div>
+        <div><h3>How I work</h3><p>Git, GitHub, Bitbucket, Agile, Scrum, code review, automated testing, AI-assisted development with Claude Code, SEO, responsive design</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section id="education">
+    <div class="wrap two">
+      <div>
+        <h2>Education</h2>
+        <ul class="plain">
+          <li><b>Engineering degree in Computer Engineering, with honours</b><span>Polytechnique School Sousse, 2019 – 2022</span></li>
+          <li><b>Bachelor's degree in Industrial Computing, with honours</b><span>Higher Institute of Applied Science and Technology of Sousse, 2016 – 2019</span></li>
+          <li><b>Baccalaureate in Experimental Science</b><span>Khniss High School, 2016</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Certifications</h2>
+        <ul class="plain">
+          <li><b>AWS Academy Cloud Foundations</b></li>
+          <li><b>Scrum Fundamentals Certified</b></li>
+          <li><b>Google HashCode 2021</b></li>
+        </ul>
+        <div class="langs">
+          <h2>Languages</h2>
+          <ul class="plain">
+            <li><b>Arabic</b><span>Native</span></li>
+            <li><b>French</b><span>DELF B2</span></li>
+            <li><b>English</b><span>Advanced</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's work together</h2>
+      <p>I'm open to full stack roles and freelance projects, remote or on site. Tell me about your product and I'll reply within two working days.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="mailto:mariem.guerdelli@gmail.com">Email me</a>
+        <a class="btn btn-line" href="Mariem_Guerdelli_CV.pdf" download>Download my CV</a>
+      </div>
+      <ul class="contact-list">
+        <li><a href="mailto:mariem.guerdelli@gmail.com">mariem.guerdelli@gmail.com</a></li>
+        <li><a href="tel:+21622748964">+216 22 74 89 64</a></li>
+        <li><a href="https://linkedin.com/in/mariem-guerdelli" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/mariemguerdelli" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Mariem Guerdelli</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
